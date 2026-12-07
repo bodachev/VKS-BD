@@ -1,6 +1,6 @@
 // Кешира самото приложение, за да се отваря и без интернет, и показва push известията.
-const CACHE = 'vks-v3';
-const SHELL = ['./', './index.html', './purify.min.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
+const CACHE = 'vks-v4';
+const SHELL = ['./', './index.html', './purify.min.js', './manifest.json', './boyan3-180.png', './boyan3-192.png', './boyan3-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -27,8 +27,8 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
   const jobs = [self.registration.showNotification(d.title || 'ВКС БОЯН 3', {
     body: d.body || 'Има нов акт',
-    icon: 'icon-192.png',
-    badge: 'icon-192.png',
+    icon: 'boyan3-192.png',
+    badge: 'boyan3-192.png',
     tag: d.tag || 'vks-new',   // отделен tag за всеки акт, за да не се заменят известията
     data: { url: d.url || './' },
   })];
