@@ -1,0 +1,15 @@
+{
+  "name": "ВКС БОЯН 3",
+  "short_name": "ВКС БОЯН 3",
+  "description": "Нови актове на Върховния касационен съд с известия",
+  "lang": "bg",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2456a4",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
