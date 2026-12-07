@@ -1,5 +1,5 @@
 // Кешира самото приложение, за да се отваря и без интернет, и показва push известията.
-const CACHE = 'vks-v1';
+const CACHE = 'vks-v3';
 const SHELL = ['./', './index.html', './purify.min.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
-  const jobs = [self.registration.showNotification(d.title || 'ВКС актове', {
+  const jobs = [self.registration.showNotification(d.title || 'ВКС БОЯН 3', {
     body: d.body || 'Има нов акт',
     icon: 'icon-192.png',
     badge: 'icon-192.png',
